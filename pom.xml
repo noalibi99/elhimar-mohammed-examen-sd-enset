@@ -26,6 +26,7 @@
 
     <modules>
         <module>beneficiaire-service</module>
+        <module>virement-service</module>
     </modules>
 
     <dependencyManagement>

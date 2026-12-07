@@ -51,3 +51,27 @@ Les événements consommés mettent à jour la table `BENEFICIAIRE` dans H2 pour
 Axon Server centralise l'enregistrement du micro-service `beneficiaire-service` ainsi que le stockage et le routage des événements.
 
 ![Axon Server Overview](docs/screenshots/step3-axon-server.png)
+
+---
+
+## Étape 4 — Service Virements (`virement-service` : `8082`)
+
+### Création d'un virement (règles métier valides)
+La commande `CreateVirementCommand` vérifie que le montant est supérieur à 100 DH et que le solde simulé est suffisant, puis initialise le virement à l'état `PENDING`.
+
+![Creation virement valide](docs/screenshots/step4-swagger-create-valid.png)
+
+### Contrôle du montant et du solde
+Si le montant est inférieur ou égal à 100 DH (ou si le solde est insuffisant), l'agrégat rejette la commande et retourne une erreur HTTP `400`.
+
+![Validation regle montant virement](docs/screenshots/step4-swagger-rules-error.png)
+
+### Transition d'état autorisée (`PENDING` → `EXECUTED`)
+L'endpoint de mise à jour du statut permet de faire évoluer un virement `PENDING` vers `EXECUTED`, `REJECTED` ou `CANCELED`, tout en bloquant toute transition depuis un état terminal.
+
+![Mise a jour statut virement](docs/screenshots/step4-swagger-status-transition.png)
+
+### Base de données H2 (`VIREMENT`)
+La table `VIREMENT` dans H2 conserve l'état projeté de chaque virement après exécution des événements `VirementCreatedEvent` et `VirementStatusUpdatedEvent`.
+
+![Table H2 Virement](docs/screenshots/step4-h2-virement.png)
