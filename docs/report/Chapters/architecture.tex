@@ -1,0 +1,12 @@
+\reportchapter{Architecture et Modélisation}
+
+\section{Architecture technique et diagramme de classes}
+L'architecture repose sur des micro-services CQRS/Event Sourcing connectés à \textbf{Axon Server} et à des bases de données \textbf{H2} pour la projection des lectures. Les requêtes clientes transitent par la passerelle API réactive (\texttt{gateway-service}), qui s'appuie sur \texttt{discovery-service} (Eureka) et \texttt{config-service}. L'assistant IA (\texttt{chat-bot-service}) consomme la partie lecture des services métier via le protocole \textbf{MCP}.
+
+Le diagramme de classes global modélise les deux entités métier principales (\texttt{Beneficiaire} et \texttt{Virement}), leurs énumérations (\texttt{TypeBeneficiaire}, \texttt{TypeVirement}, \texttt{StatutVirement}) ainsi que les méthodes de validation métier.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{../screenshots/step2-diagrams.png}
+  \caption{Architecture technique globale et diagramme de classes}
+\end{figure}

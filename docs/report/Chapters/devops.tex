@@ -1,0 +1,26 @@
+\reportchapter{Pipeline DevOps (Docker \& Jenkins)}
+
+\section{Conteneurisation Docker et Docker Compose}
+Chaque micro-service backend dispose d'un \texttt{Dockerfile} basé sur \texttt{eclipse-temurin:21-jre-alpine}, et le frontend Angular est servi par \texttt{nginx:alpine}. Le fichier \texttt{docker-compose.yml} orchestre l'ensemble de la pile (\texttt{axonserver}, \texttt{discovery-service}, \texttt{config-service}, \texttt{beneficiaire-service}, \texttt{virement-service}, \texttt{chat-bot-service}, \texttt{gateway-service} et \texttt{frontend}).
+
+\section{Pipeline CI/CD avec Jenkins}
+Un \texttt{Jenkinsfile} déclaratif automatise le cycle complet avec un déclencheur \texttt{pollSCM('* * * * *')} connecté au dépôt GitHub :
+\begin{enumerate}
+  \item \textbf{Checkout} : récupération des sources depuis GitHub (\texttt{master}).
+  \item \textbf{Build \& Test Backend} : compilation et packaging Maven (\texttt{mvn -B clean package}).
+  \item \textbf{Build Frontend} : génération du bundle de production Angular (\texttt{npm run build}).
+  \item \textbf{Validate / Build Docker} : vérification de \texttt{docker-compose.yml} et construction des images.
+  \item \textbf{Deploy} : lancement des conteneurs via \texttt{docker compose up -d}.
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../screenshots/step8-jenkins-dashboard.png}
+  \caption{Stage View du pipeline Jenkins \texttt{examen-sd-enset} (Build \#1 \texttt{SUCCESS})}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../screenshots/step8-jenkins-pipeline.png}
+  \caption{Console Output du Build \#1 confirmant le succès du pipeline}
+\end{figure}

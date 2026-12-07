@@ -1,0 +1,70 @@
+\documentclass{rapportENSET}
+
+\setreportmodule{Systèmes Distribués Agentiques}
+\setreportnumber{Examen Final}
+\setreportyear{2026/2027}
+\setreportstudent{Mohammed \textsc{EL HIMAR}}
+\setreportsupervisor{Pr. Mohamed \textsc{YOUSSFI}}
+\setreporttopic{Application bancaire distribuée basée sur CQRS, Event Sourcing, MCP et Spring Cloud}
+
+\lstdefinestyle{terminal}{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{codeframe},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  xleftmargin=0.35em,
+  xrightmargin=0.35em,
+  aboveskip=0.45em,
+  belowskip=0.45em
+}
+
+\newtcolorbox{resultbox}{
+  colback=notebg,
+  colframe=ensetblue!65,
+  boxrule=0.6pt,
+  arc=1.5mm,
+  left=2mm,right=2mm,top=1.2mm,bottom=1.2mm
+}
+
+\hypersetup{
+  pdftitle={Rapport Examen Systèmes Distribués Agentiques -- Mohammed EL HIMAR},
+  pdfauthor={Mohammed EL HIMAR},
+  pdfsubject={Systèmes Distribués Agentiques}
+}
+
+\begin{document}
+\setupreportstyle
+\makeensettitle
+
+\pagenumbering{Roman}
+\reportchapter{Résumé}
+Ce rapport présente la conception et la réalisation d'une preuve de concept (POC) bancaire reposant sur une architecture micro-services distribuée. Le système met en œuvre les patterns \textbf{CQRS} et \textbf{Event Sourcing} avec \textbf{Axon Framework} et \textbf{Axon Server} pour la gestion des bénéficiaires et des virements, avec stockage de la partie lecture dans \textbf{H2}. Un assistant conversationnel (\texttt{chat-bot-service}) basé sur \textbf{Spring AI} et \textbf{DeepSeek} interroge les services métier via le protocole \textbf{MCP (Model Context Protocol)}. L'ensemble est fédéré par les services techniques Spring Cloud (\texttt{discovery-service}, \texttt{config-service}, \texttt{gateway-service}), consommé par une interface web \textbf{Angular} et automatisé via \textbf{Docker}, \textbf{Docker Compose} et un pipeline \textbf{Jenkins}.
+
+\vfill
+\noindent\rule{\textwidth}{0.4pt}\par
+\textbf{Mots-clés :} micro-services, CQRS, Event Sourcing, Axon Framework, Axon Server, Spring Boot, Spring Cloud, MCP, Spring AI, DeepSeek, Angular, Docker, Jenkins.\par
+\noindent\rule{\textwidth}{0.4pt}
+
+\clearpage
+\tableofcontents
+\thispagestyle{fancy}
+
+\clearpage
+\listoffigures
+\addcontentsline{toc}{chapter}{Liste des figures}
+\thispagestyle{fancy}
+
+\pagenumbering{arabic}
+\include{Chapters/introduction}
+\include{Chapters/architecture}
+\include{Chapters/microservices}
+\include{Chapters/chatbot}
+\include{Chapters/cloud_frontend}
+\include{Chapters/devops}
+\include{Chapters/conclusion}
+
+\end{document}

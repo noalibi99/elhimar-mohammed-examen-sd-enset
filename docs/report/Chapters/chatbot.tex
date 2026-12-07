@@ -1,0 +1,17 @@
+\reportchapter{Assistant Conversationnel (MCP \& DeepSeek)}
+
+\section{Exposition des outils MCP}
+Les micro-services \texttt{beneficiaire-service} et \texttt{virement-service} exposent leurs méthodes de lecture via \texttt{spring-ai-starter-mcp-server-webmvc} (transport SSE \texttt{/sse}) :
+\begin{itemize}
+  \item \texttt{BeneficiaireMcpTools} : \texttt{getAllBeneficiaires()}, \texttt{getBeneficiaireById(id)}.
+  \item \texttt{VirementMcpTools} : \texttt{getAllVirements()}, \texttt{getVirementById(id)}, \texttt{getVirementsByBeneficiaire(beneficiaireId)}.
+\end{itemize}
+
+\section{Micro-service \texttt{chat-bot-service}}
+Le module \texttt{chat-bot-service} (port \texttt{8083}) utilise \texttt{spring-ai-starter-mcp-client} pour se connecter aux serveurs MCP des deux services métier et s'appuie sur l'API \textbf{DeepSeek} (compatible OpenAI). La clé API est chargée de manière sécurisée via un fichier \texttt{.env} ignoré par Git (\texttt{spring.config.import=optional:file:.env[.properties],...}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../screenshots/step5-chatbot-beneficiaires.png}
+  \caption{Requête en langage naturel sur \texttt{chat-bot-service} via Swagger UI (MCP + DeepSeek)}
+\end{figure}

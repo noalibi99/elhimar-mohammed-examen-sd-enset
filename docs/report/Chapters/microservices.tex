@@ -1,0 +1,77 @@
+\reportchapter{Microservices Métier (CQRS \& Event Sourcing)}
+
+\section{Service Bénéficiaires (\texttt{beneficiaire-service})}
+Le micro-service \texttt{beneficiaire-service} (port \texttt{8081}) gère les bénéficiaires (\texttt{PHYSIQUE} ou \texttt{MORALE}) en appliquant CQRS et Event Sourcing avec Axon Framework.
+
+\begin{itemize}
+  \item \textbf{Côté Command :} \texttt{BeneficiaireAggregate} traite \texttt{CreateBeneficiaireCommand}, vérifie les champs obligatoires ainsi que la validité du RIB (24 chiffres via une méthode privée simulant le service REST externe) et applique \texttt{BeneficiaireCreatedEvent}.
+  \item \textbf{Côté Query :} \texttt{BeneficiaireQueryHandler} écoute \texttt{BeneficiaireCreatedEvent} pour persister l'entité \texttt{Beneficiaire} dans H2 et répond aux requêtes via \texttt{QueryGateway}.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../screenshots/step3-swagger-overview.png}
+  \caption{Documentation Swagger UI de \texttt{beneficiaire-service}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../screenshots/step3-swagger-create-valid.png}
+  \caption{Création d'un bénéficiaire avec un RIB valide (HTTP 200)}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../screenshots/step3-swagger-create-invalid-rib.png}
+  \caption{Rejet d'un bénéficiaire avec un RIB invalide (HTTP 400)}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../screenshots/step3-swagger-queries.png}
+  \caption{Consultation de la liste des bénéficiaires via la partie Query}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../screenshots/step3-h2-beneficiaire.png}
+  \caption{Projection des bénéficiaires dans la table H2 \texttt{BENEFICIAIRE}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../screenshots/step3-axon-server.png}
+  \caption{Enregistrement de \texttt{beneficiaire-service} dans Axon Server}
+\end{figure}
+
+\section{Service Virements (\texttt{virement-service})}
+Le micro-service \texttt{virement-service} (port \texttt{8082}) gère la création des virements (\texttt{NORMAL} ou \texttt{INSTANTANE}) et l'évolution de leur état (\texttt{PENDING}, \texttt{EXECUTED}, \texttt{REJECTED}, \texttt{CANCELED}).
+
+\begin{itemize}
+  \item \textbf{Règles de création :} le montant doit être strictement supérieur à \texttt{100 DH} et le solde simulé du compte source (méthode privée \texttt{hasSufficientBalance}) doit couvrir le montant demandé. Le virement démarre à l'état \texttt{PENDING}.
+  \item \textbf{Transitions d'état :} seul un virement à l'état \texttt{PENDING} peut transiter vers \texttt{EXECUTED}, \texttt{REJECTED} ou \texttt{CANCELED}. Les états finaux bloquent toute nouvelle transition (\texttt{IllegalStateException} $\rightarrow$ HTTP \texttt{400}).
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../screenshots/step4-swagger-create-valid.png}
+  \caption{Création d'un virement valide à l'état initial \texttt{PENDING}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../screenshots/step4-swagger-rules-error.png}
+  \caption{Validation métier : rejet d'un montant $\le 100$ DH (HTTP 400)}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../screenshots/step4-swagger-status-transition.png}
+  \caption{Transition d'état autorisée \texttt{PENDING} $\rightarrow$ \texttt{EXECUTED}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../screenshots/step4-h2-virement.png}
+  \caption{Table H2 \texttt{VIREMENT} après projection des événements}
+\end{figure}

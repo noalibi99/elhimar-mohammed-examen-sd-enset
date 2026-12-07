@@ -1,0 +1,42 @@
+\reportchapter{Services Techniques et Interface Web}
+
+\section{Services Techniques Spring Cloud}
+Trois services techniques assurent la découverte, la configuration centralisée et le routage :
+\begin{itemize}
+  \item \textbf{\texttt{discovery-service} (\texttt{8761}) :} serveur Netflix Eureka (\texttt{@EnableEurekaServer}) enregistrant \texttt{BENEFICIAIRE-SERVICE}, \texttt{VIREMENT-SERVICE}, \texttt{CHAT-BOT-SERVICE} et \texttt{GATEWAY-SERVICE}.
+  \item \textbf{\texttt{config-service} (\texttt{8888}) :} serveur Spring Cloud Config en mode \texttt{native} servant les fichiers de \texttt{config-repo/}.
+  \item \textbf{\texttt{gateway-service} (\texttt{8080}) :} passerelle réactive Spring Cloud Gateway routant \texttt{/api/beneficiaires/**}, \texttt{/api/virements/**} et \texttt{/api/chat/**} via Eureka (\texttt{lb://...}) avec configuration CORS pour le frontend Angular.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../screenshots/step6-eureka-dashboard.png}
+  \caption{Tableau de bord Eureka affichant tous les services enregistrés (\texttt{UP})}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../screenshots/step6-axon-server-final.png}
+  \caption{Vue finale d'Axon Server avec \texttt{beneficiaire-service} et \texttt{virement-service}}
+\end{figure}
+
+\section{Interface Web Angular (\texttt{frontend})}
+Une interface web légère développée avec \textbf{Angular 19} (port \texttt{4200}) consomme l'ensemble des API via \texttt{gateway-service} (\texttt{http://localhost:8080/api}). Elle propose trois onglets : gestion des bénéficiaires, gestion des virements (avec affichage du bénéficiaire associé et actions sur les virements \texttt{PENDING}) et assistant conversationnel IA.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../screenshots/step7-angular-beneficiaires.png}
+  \caption{Interface Angular : création et liste des bénéficiaires}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../screenshots/step7-angular-virements.png}
+  \caption{Interface Angular : gestion des virements, bénéficiaire associé et transitions}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../screenshots/step7-angular-chatbot.png}
+  \caption{Interface Angular : interaction avec le chatbot IA (MCP + DeepSeek)}
+\end{figure}

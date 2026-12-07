@@ -1,0 +1,29 @@
+\reportchapter{Introduction}
+
+Ce projet constitue une preuve de concept (POC) d'application bancaire permettant aux clients de gérer leurs bénéficiaires et leurs virements à travers une architecture distribuée moderne. L'objectif est de séparer clairement les opérations d'écriture (Commandes) et de lecture (Requêtes) grâce aux patterns \textbf{CQRS} et \textbf{Event Sourcing}, tout en intégrant un assistant conversationnel agentique via le protocole \textbf{MCP}.
+
+\section{Structure du projet et ports}
+Le projet est organisé sous forme d'un projet Maven multi-module (\texttt{elhimar-mohammed-examen-sd-enset}) accompagné d'un frontend Angular :
+
+\begin{table}[H]
+  \centering
+  \begin{tabularx}{\textwidth}{l l c}
+    \toprule
+    \textbf{Service / Composant} & \textbf{Rôle} & \textbf{Port} \\
+    \midrule
+    \texttt{axonserver} & Event Store et broker de messages (Docker) & \texttt{8024} / \texttt{8124} \\
+    \texttt{discovery-service} & Serveur Eureka (enregistrement et découverte) & \texttt{8761} \\
+    \texttt{config-service} & Gestion centralisée des configurations (\texttt{native}) & \texttt{8888} \\
+    \texttt{gateway-service} & API Gateway réactive (Spring Cloud Gateway) & \texttt{8080} \\
+    \texttt{beneficiaire-service} & Gestion des bénéficiaires (CQRS/ES + MCP Server) & \texttt{8081} \\
+    \texttt{virement-service} & Gestion des virements (CQRS/ES + MCP Server) & \texttt{8082} \\
+    \texttt{chat-bot-service} & Assistant conversationnel (Spring AI + DeepSeek + MCP) & \texttt{8083} \\
+    \texttt{frontend} & Interface web Angular & \texttt{4200} \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Cartographie des services et des ports utilisés}
+\end{table}
+
+\begin{resultbox}
+  \textbf{Dépôt GitHub :} \url{https://github.com/noalibi99/elhimar-mohammed-examen-sd-enset}
+\end{resultbox}

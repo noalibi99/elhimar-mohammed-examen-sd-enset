@@ -1,0 +1,10 @@
+\reportchapter{Conclusion}
+
+Ce projet a permis de concevoir et de valider de bout en bout une architecture micro-services distribuée pour la gestion bancaire des bénéficiaires et des virements :
+
+\begin{itemize}
+  \item L'application des patterns \textbf{CQRS} et \textbf{Event Sourcing} avec \textbf{Axon Framework} et \textbf{Axon Server} assure une séparation nette entre écriture (commandes et événements immuables) et lecture (projections H2).
+  \item Les règles métier (validité du RIB, montant strictement supérieur à \texttt{100 DH}, vérification du solde et machine à états des virements) sont garanties au niveau des agrégats.
+  \item L'intégration de \textbf{Spring AI} et du protocole \textbf{MCP} permet à l'assistant conversationnel (\textbf{DeepSeek}) d'interroger les données métier en temps réel.
+  \item Les services techniques Spring Cloud (\textbf{Eureka}, \textbf{Config Server}, \textbf{Gateway}), l'interface \textbf{Angular} et le pipeline \textbf{Docker / Jenkins} complètent le cycle de développement et de déploiement automatisé.
+\end{itemize}
