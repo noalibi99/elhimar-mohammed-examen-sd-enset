@@ -98,3 +98,15 @@ Les micro-services `beneficiaire-service` et `virement-service` exposent leurs o
 Axon Server centralise les deux micro-services métier (`beneficiaire-service` et `virement-service`) ainsi que le stockage de leurs événements dans le contexte `default`.
 
 ![Axon Server Final](docs/screenshots/step6-axon-server-final.png)
+
+---
+
+## Étape 7 — Interface Web Angular (`frontend` : `4200`)
+
+Interface Angular minimale (composants standalone) connectée à `gateway-service` (`http://localhost:8080/api`) avec trois onglets : **Bénéficiaires** (création avec validation RIB et liste), **Virements** (création et transitions de statut) et **Assistant IA** (chatbot MCP + DeepSeek).
+
+```bash
+cd frontend
+npm install
+npm start
+```
