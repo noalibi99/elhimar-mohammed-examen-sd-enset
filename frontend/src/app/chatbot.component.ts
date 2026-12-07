@@ -14,18 +14,35 @@ interface ChatMessage {
   imports: [CommonModule, FormsModule],
   template: `
     <div class="card">
-      <h2>Assistant Bancaire IA (MCP + DeepSeek)</h2>
+      <div class="card-header">
+        <h2>Assistant Bancaire IA</h2>
+        <span class="count-pill">MCP + DeepSeek</span>
+      </div>
+
+      <div class="quick-prompts">
+        <button type="button" class="chip-btn" (click)="askQuick('Liste tous les bénéficiaires')">
+          Liste des bénéficiaires
+        </button>
+        <button type="button" class="chip-btn" (click)="askQuick('Quels sont les virements et leur statut ?')">
+          Statut des virements
+        </button>
+        <button type="button" class="chip-btn" (click)="askQuick('Combien de virements sont exécutés ?')">
+          Virements exécutés
+        </button>
+      </div>
+
       <div class="chat-box">
         <div *ngFor="let m of messages" class="msg" [ngClass]="m.sender">
           {{ m.text }}
         </div>
         <div *ngIf="loading" class="msg bot">Réflexion en cours...</div>
       </div>
-      <form class="form-row" (ngSubmit)="send()">
+
+      <form class="chat-input-row" (ngSubmit)="send()">
         <input
           [(ngModel)]="query"
           name="query"
-          placeholder="Posez une question (ex: Quels sont les virements exécutés ?)"
+          placeholder="Posez votre question en langage naturel..."
           [disabled]="loading"
           required
         />
@@ -39,8 +56,13 @@ export class ChatbotComponent {
   query = '';
   loading = false;
   messages: ChatMessage[] = [
-    { sender: 'bot', text: 'Bonjour ! Je peux consulter vos bénéficiaires et vos virements via MCP.' }
+    { sender: 'bot', text: 'Bonjour ! Je peux consulter vos bénéficiaires et vos virements en temps réel via MCP.' }
   ];
+
+  askQuick(text: string) {
+    this.query = text;
+    this.send();
+  }
 
   send() {
     const q = this.query.trim();

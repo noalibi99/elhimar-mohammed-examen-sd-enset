@@ -9,15 +9,29 @@ import { ApiService, Beneficiaire } from './api.service';
   imports: [CommonModule, FormsModule],
   template: `
     <div class="card">
-      <h2>Nouveau Bénéficiaire</h2>
-      <form class="form-row" (ngSubmit)="create()">
-        <input [(ngModel)]="form.nom" name="nom" placeholder="Nom" required />
-        <input [(ngModel)]="form.prenom" name="prenom" placeholder="Prénom" required />
-        <input [(ngModel)]="form.rib" name="rib" placeholder="RIB (24 chiffres)" required />
-        <select [(ngModel)]="form.type" name="type">
-          <option value="PHYSIQUE">PHYSIQUE</option>
-          <option value="MORALE">MORALE</option>
-        </select>
+      <div class="card-header">
+        <h2>Nouveau Bénéficiaire</h2>
+      </div>
+      <form class="form-grid" (ngSubmit)="create()">
+        <div class="field">
+          <label>Nom</label>
+          <input [(ngModel)]="form.nom" name="nom" placeholder="Ex: Alami" required />
+        </div>
+        <div class="field">
+          <label>Prénom</label>
+          <input [(ngModel)]="form.prenom" name="prenom" placeholder="Ex: Sara" required />
+        </div>
+        <div class="field">
+          <label>RIB (24 chiffres)</label>
+          <input [(ngModel)]="form.rib" name="rib" placeholder="24 chiffres" required />
+        </div>
+        <div class="field">
+          <label>Type</label>
+          <select [(ngModel)]="form.type" name="type">
+            <option value="PHYSIQUE">PHYSIQUE</option>
+            <option value="MORALE">MORALE</option>
+          </select>
+        </div>
         <button type="submit" class="primary">Ajouter</button>
       </form>
       <div *ngIf="message" class="alert alert-ok">{{ message }}</div>
@@ -25,17 +39,20 @@ import { ApiService, Beneficiaire } from './api.service';
     </div>
 
     <div class="card">
-      <h2>Liste des Bénéficiaires ({{ beneficiaires.length }})</h2>
+      <div class="card-header">
+        <h2>Liste des Bénéficiaires</h2>
+        <span class="count-pill">{{ beneficiaires.length }} enregistrés</span>
+      </div>
       <table>
         <thead>
           <tr><th>Nom</th><th>Prénom</th><th>RIB</th><th>Type</th></tr>
         </thead>
         <tbody>
           <tr *ngFor="let b of beneficiaires">
-            <td>{{ b.nom }}</td>
+            <td><strong>{{ b.nom }}</strong></td>
             <td>{{ b.prenom }}</td>
-            <td>{{ b.rib }}</td>
-            <td>{{ b.type }}</td>
+            <td class="mono">{{ b.rib }}</td>
+            <td><span class="badge" [ngClass]="b.type">{{ b.type }}</span></td>
           </tr>
         </tbody>
       </table>

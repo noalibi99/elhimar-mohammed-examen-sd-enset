@@ -9,21 +9,38 @@ import { ApiService, Beneficiaire, Virement } from './api.service';
   imports: [CommonModule, FormsModule],
   template: `
     <div class="card">
-      <h2>Nouveau Virement</h2>
-      <form class="form-row" (ngSubmit)="create()">
-        <select [(ngModel)]="form.beneficiaireId" name="beneficiaireId" required>
-          <option value="" disabled>-- Bénéficiaire --</option>
-          <option *ngFor="let b of beneficiaires" [value]="b.id">
-            {{ b.nom }} {{ b.prenom }}
-          </option>
-        </select>
-        <input [(ngModel)]="form.ribSource" name="ribSource" placeholder="RIB Source" required />
-        <input [(ngModel)]="form.montant" name="montant" type="number" placeholder="Montant (DH)" required />
-        <input [(ngModel)]="form.description" name="description" placeholder="Description" required />
-        <select [(ngModel)]="form.type" name="type">
-          <option value="NORMAL">NORMAL</option>
-          <option value="INSTANTANE">INSTANTANE</option>
-        </select>
+      <div class="card-header">
+        <h2>Nouveau Virement</h2>
+      </div>
+      <form class="form-grid" (ngSubmit)="create()">
+        <div class="field">
+          <label>Bénéficiaire</label>
+          <select [(ngModel)]="form.beneficiaireId" name="beneficiaireId" required>
+            <option value="" disabled>-- Choisir --</option>
+            <option *ngFor="let b of beneficiaires" [value]="b.id">
+              {{ b.nom }} {{ b.prenom }}
+            </option>
+          </select>
+        </div>
+        <div class="field">
+          <label>RIB Source</label>
+          <input [(ngModel)]="form.ribSource" name="ribSource" placeholder="RIB Source" required />
+        </div>
+        <div class="field">
+          <label>Montant (&gt; 100 DH)</label>
+          <input [(ngModel)]="form.montant" name="montant" type="number" placeholder="Montant" required />
+        </div>
+        <div class="field">
+          <label>Description</label>
+          <input [(ngModel)]="form.description" name="description" placeholder="Motif du virement" required />
+        </div>
+        <div class="field">
+          <label>Type</label>
+          <select [(ngModel)]="form.type" name="type">
+            <option value="NORMAL">NORMAL</option>
+            <option value="INSTANTANE">INSTANTANE</option>
+          </select>
+        </div>
         <button type="submit" class="primary">Créer</button>
       </form>
       <div *ngIf="message" class="alert alert-ok">{{ message }}</div>
@@ -31,14 +48,17 @@ import { ApiService, Beneficiaire, Virement } from './api.service';
     </div>
 
     <div class="card">
-      <h2>Liste des Virements ({{ virements.length }})</h2>
+      <div class="card-header">
+        <h2>Liste des Virements</h2>
+        <span class="count-pill">{{ virements.length }} virements</span>
+      </div>
       <table>
         <thead>
           <tr><th>Description</th><th>Montant</th><th>Type</th><th>Statut</th><th>Actions</th></tr>
         </thead>
         <tbody>
           <tr *ngFor="let v of virements">
-            <td>{{ v.description }}</td>
+            <td><strong>{{ v.description }}</strong></td>
             <td>{{ v.montant }} DH</td>
             <td>{{ v.type }}</td>
             <td><span class="badge" [ngClass]="v.statut || ''">{{ v.statut }}</span></td>
