@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architecture Technique & Diagramme de Classes — ENSET</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f5f7fa;
+            color: #1f2937;
+            margin: 0;
+            padding: 28px;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 24px;
+            font-size: 22px;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+            padding: 24px;
+            margin: 0 auto 24px auto;
+            max-width: 1100px;
+        }
+        .card h2 {
+            margin-top: 0;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 10px;
+            font-size: 17px;
+        }
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+<h1>Examen Systèmes Distribués Agentiques — Architecture & Modélisation</h1>
+
+<div class="card" id="arch-card">
+    <h2>1. Architecture Technique Globale</h2>
+    <pre class="mermaid">
+flowchart LR
+    Client["Client Web / Swagger"] --&gt; GW["API Gateway (:8080)"]
+    GW --&gt; BEN["Beneficiaire Service (:8081)"]
+    GW --&gt; VIR["Virement Service (:8082)"]
+    GW --&gt; BOT["Chat-Bot Service (:8083)"]
+
+    BOT -- "MCP" --&gt; BEN
+    BOT -- "MCP" --&gt; VIR
+
+    BEN --&gt; AXON[("Axon Server&lt;br/&gt;Event Store (:8124)")]
+    VIR --&gt; AXON
+    BEN --&gt; H2B[("H2 DB")]
+    VIR --&gt; H2V[("H2 DB")]
+
+    EUR["Eureka Server (:8761)"] -.-&gt; GW
+    CFG["Config Server (:8888)"] -.-&gt; GW
+    </pre>
+</div>
+
+<div class="card" id="class-card">
+    <h2>2. Diagramme de Classes Global</h2>
+    <pre class="mermaid">
+classDiagram
+    class TypeBeneficiaire {
+        &lt;&lt;enumeration&gt;&gt;
+        PHYSIQUE
+        MORALE
+    }
+
+    class Beneficiaire {
+        -String id
+        -String nom
+        -String prenom
+        -String rib
+        -TypeBeneficiaire type
+        +validerRib() boolean
+    }
+
+    class TypeVirement {
+        &lt;&lt;enumeration&gt;&gt;
+        NORMAL
+        INSTANTANE
+    }
+
+    class StatutVirement {
+        &lt;&lt;enumeration&gt;&gt;
+        PENDING
+        EXECUTED
+        REJECTED
+        CANCELED
+    }
+
+    class Virement {
+        -String id
+        -String beneficiaireId
+        -String ribSource
+        -double montant
+        -String description
+        -LocalDateTime date
+        -TypeVirement type
+        -StatutVirement statut
+        +verifierSolde() boolean
+        +changerStatut(StatutVirement) void
+    }
+
+    Beneficiaire --&gt; TypeBeneficiaire
+    Virement --&gt; TypeVirement
+    Virement --&gt; StatutVirement
+    Beneficiaire "1" &lt;-- "0..*" Virement : beneficiaireId
+    </pre>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+    mermaid.initialize({ startOnLoad: true, theme: 'default' });
+</script>
+</body>
+</html>
