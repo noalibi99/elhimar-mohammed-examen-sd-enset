@@ -133,3 +133,13 @@ Interface de chat connectée à `chat-bot-service` via la passerelle API pour in
 - **Dockerfiles** : chaque micro-service backend (`eclipse-temurin:21-jre-alpine`) et le frontend Angular (`nginx:alpine`) disposent de leur `Dockerfile`.
 - **Docker Compose** : [docker-compose.yml](docker-compose.yml) orchestre `axonserver`, `discovery-service`, `config-service`, `beneficiaire-service`, `virement-service`, `chat-bot-service`, `gateway-service` et `frontend`.
 - **Jenkinsfile** : pipeline déclaratif en 5 étapes (`Checkout`, `Build & Test Backend`, `Build Frontend`, `Build Docker Images`, `Deploy`) exécutable via Jenkins (`java -jar ~/jenkins/jenkins.war --httpPort=8090`).
+
+### Exécution du Pipeline Jenkins (`examen-sd-enset`)
+Vue des étapes du pipeline CI/CD dans Jenkins (`Checkout`, `Build & Test Backend`, `Build Frontend`, `Validate Docker Compose`).
+
+![Jenkins Stage View](docs/screenshots/step8-jenkins-dashboard.png)
+
+### Console Output du Build `#1`
+Sortie console confirmant la génération du bundle frontend, la validation Docker Compose et le statut final `SUCCESS`.
+
+![Jenkins Console Output](docs/screenshots/step8-jenkins-pipeline.png)
