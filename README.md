@@ -75,3 +75,11 @@ L'endpoint de mise à jour du statut permet de faire évoluer un virement `PENDI
 La table `VIREMENT` dans H2 conserve l'état projeté de chaque virement après exécution des événements `VirementCreatedEvent` et `VirementStatusUpdatedEvent`.
 
 ![Table H2 Virement](docs/screenshots/step4-h2-virement.png)
+
+---
+
+## Étape 5 — Assistant Conversationnel (`chat-bot-service` : `8083` + MCP)
+
+Les micro-services `beneficiaire-service` et `virement-service` exposent leurs outils de lecture via **MCP (Model Context Protocol)** en SSE, et `chat-bot-service` (Spring AI + DeepSeek, clé configurée via `.env`) interroge ces outils en langage naturel.
+
+![Chatbot MCP Swagger UI](docs/screenshots/step5-chatbot-beneficiaires.png)
