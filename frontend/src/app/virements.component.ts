@@ -54,11 +54,12 @@ import { ApiService, Beneficiaire, Virement } from './api.service';
       </div>
       <table>
         <thead>
-          <tr><th>Description</th><th>Montant</th><th>Type</th><th>Statut</th><th>Actions</th></tr>
+          <tr><th>Bénéficiaire</th><th>Description</th><th>Montant</th><th>Type</th><th>Statut</th><th>Actions</th></tr>
         </thead>
         <tbody>
           <tr *ngFor="let v of virements">
-            <td><strong>{{ v.description }}</strong></td>
+            <td><strong>{{ getBeneficiaireName(v.beneficiaireId) }}</strong></td>
+            <td>{{ v.description }}</td>
             <td>{{ v.montant }} DH</td>
             <td>{{ v.type }}</td>
             <td><span class="badge" [ngClass]="v.statut || ''">{{ v.statut }}</span></td>
@@ -104,6 +105,11 @@ export class VirementsComponent implements OnInit {
       next: (data) => (this.virements = data),
       error: (err) => (this.error = err.error?.error || 'Erreur de chargement')
     });
+  }
+
+  getBeneficiaireName(id: string): string {
+    const b = this.beneficiaires.find((item) => item.id === id);
+    return b ? `${b.nom} ${b.prenom}` : id;
   }
 
   create() {
