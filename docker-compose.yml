@@ -7,3 +7,75 @@ services:
       - "8124:8124"
     environment:
       - AXONIQ_AXONSERVER_STANDALONE=true
+
+  discovery-service:
+    build: ./discovery-service
+    ports:
+      - "8761:8761"
+
+  config-service:
+    build: ./config-service
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./config-repo:/config-repo
+    environment:
+      - SPRING_CLOUD_CONFIG_SERVER_NATIVE_SEARCH_LOCATIONS=file:/config-repo
+
+  beneficiaire-service:
+    build: ./beneficiaire-service
+    ports:
+      - "8081:8081"
+    depends_on:
+      - axonserver
+      - discovery-service
+      - config-service
+    environment:
+      - AXON_AXONSERVER_SERVERS=axonserver:8124
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://discovery-service:8761/eureka/
+      - SPRING_CONFIG_IMPORT=optional:configserver:http://config-service:8888
+
+  virement-service:
+    build: ./virement-service
+    ports:
+      - "8082:8082"
+    depends_on:
+      - axonserver
+      - discovery-service
+      - config-service
+    environment:
+      - AXON_AXONSERVER_SERVERS=axonserver:8124
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://discovery-service:8761/eureka/
+      - SPRING_CONFIG_IMPORT=optional:configserver:http://config-service:8888
+
+  chat-bot-service:
+    build: ./chat-bot-service
+    ports:
+      - "8083:8083"
+    depends_on:
+      - discovery-service
+      - config-service
+      - beneficiaire-service
+      - virement-service
+    environment:
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://discovery-service:8761/eureka/
+      - SPRING_CONFIG_IMPORT=optional:configserver:http://config-service:8888
+      - SPRING_AI_MCP_CLIENT_SSE_CONNECTIONS_BENEFICIAIRE_SERVICE_URL=http://beneficiaire-service:8081
+      - SPRING_AI_MCP_CLIENT_SSE_CONNECTIONS_VIREMENT_SERVICE_URL=http://virement-service:8082
+
+  gateway-service:
+    build: ./gateway-service
+    ports:
+      - "8080:8080"
+    depends_on:
+      - discovery-service
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://discovery-service:8761/eureka/
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - gateway-service

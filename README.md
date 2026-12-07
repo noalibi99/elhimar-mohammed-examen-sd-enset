@@ -125,3 +125,11 @@ Création de virements et mise à jour directe du statut (`Exécuter`, `Rejeter`
 Interface de chat connectée à `chat-bot-service` via la passerelle API pour interroger les données métier en langage naturel.
 
 ![Angular Chatbot](docs/screenshots/step7-angular-chatbot.png)
+
+---
+
+## Étape 8 — Pipeline DevOps (Docker, Docker Compose & Jenkins)
+
+- **Dockerfiles** : chaque micro-service backend (`eclipse-temurin:21-jre-alpine`) et le frontend Angular (`nginx:alpine`) disposent de leur `Dockerfile`.
+- **Docker Compose** : [docker-compose.yml](docker-compose.yml) orchestre `axonserver`, `discovery-service`, `config-service`, `beneficiaire-service`, `virement-service`, `chat-bot-service`, `gateway-service` et `frontend`.
+- **Jenkinsfile** : pipeline déclaratif en 5 étapes (`Checkout`, `Build & Test Backend`, `Build Frontend`, `Build Docker Images`, `Deploy`) exécutable via Jenkins (`java -jar ~/jenkins/jenkins.war --httpPort=8090`).
