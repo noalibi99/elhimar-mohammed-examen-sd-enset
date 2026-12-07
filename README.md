@@ -110,3 +110,18 @@ cd frontend
 npm install
 npm start
 ```
+
+### Gestion des Bénéficiaires (Angular)
+Formulaire de création avec contrôle du RIB et tableau des bénéficiaires enregistrés.
+
+![Angular Beneficiaires](docs/screenshots/step7-angular-beneficiaires.png)
+
+### Gestion des Virements et Transitions (Angular)
+Création de virements et mise à jour directe du statut (`Exécuter`, `Rejeter`, `Annuler`) pour les virements `PENDING`.
+
+![Angular Virements](docs/screenshots/step7-angular-virements.png)
+
+### Assistant Conversationnel IA (Angular)
+Interface de chat connectée à `chat-bot-service` via la passerelle API pour interroger les données métier en langage naturel.
+
+![Angular Chatbot](docs/screenshots/step7-angular-chatbot.png)
