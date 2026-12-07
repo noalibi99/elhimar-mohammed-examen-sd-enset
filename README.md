@@ -83,3 +83,18 @@ La table `VIREMENT` dans H2 conserve l'état projeté de chaque virement après 
 Les micro-services `beneficiaire-service` et `virement-service` exposent leurs outils de lecture via **MCP (Model Context Protocol)** en SSE, et `chat-bot-service` (Spring AI + DeepSeek, clé configurée via `.env`) interroge ces outils en langage naturel.
 
 ![Chatbot MCP Swagger UI](docs/screenshots/step5-chatbot-beneficiaires.png)
+
+---
+
+## Étape 6 — Services Techniques (`discovery-service`, `config-service`, `gateway-service`)
+
+- **`discovery-service` (`8761`)** : serveur Eureka assurant l'enregistrement et la découverte des micro-services (`BENEFICIAIRE-SERVICE`, `VIREMENT-SERVICE`, `CHAT-BOT-SERVICE`, `GATEWAY-SERVICE`).
+- **`config-service` (`8888`)** : serveur de configuration centralisée en mode `native` (`config-repo/*.properties`).
+- **`gateway-service` (`8080`)** : passerelle API réactive (Spring Cloud Gateway) routant `/api/beneficiaires/**`, `/api/virements/**` et `/api/chat/**` via Eureka (`lb://...`).
+
+![Eureka Dashboard](docs/screenshots/step6-eureka-dashboard.png)
+
+### Axon Server (Vue finale)
+Axon Server centralise les deux micro-services métier (`beneficiaire-service` et `virement-service`) ainsi que le stockage de leurs événements dans le contexte `default`.
+
+![Axon Server Final](docs/screenshots/step6-axon-server-final.png)
