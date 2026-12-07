@@ -9,20 +9,28 @@ import { ChatbotComponent } from './chatbot.component';
   standalone: true,
   imports: [CommonModule, BeneficiairesComponent, VirementsComponent, ChatbotComponent],
   template: `
-    <div class="container">
-      <div class="header">
-        <h1>Banque POC — CQRS & MCP</h1>
-        <div class="tabs">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-badge">EB</div>
+          <div>
+            <h1>ENSET Bank</h1>
+            <span>CQRS · Event Sourcing · MCP</span>
+          </div>
+        </div>
+        <nav class="tabs">
           <button [class.active]="tab === 'beneficiaires'" (click)="tab = 'beneficiaires'">Bénéficiaires</button>
           <button [class.active]="tab === 'virements'" (click)="tab = 'virements'">Virements</button>
           <button [class.active]="tab === 'chatbot'" (click)="tab = 'chatbot'">Assistant IA</button>
-        </div>
+        </nav>
       </div>
+    </header>
 
+    <main class="container">
       <app-beneficiaires *ngIf="tab === 'beneficiaires'"></app-beneficiaires>
       <app-virements *ngIf="tab === 'virements'"></app-virements>
       <app-chatbot *ngIf="tab === 'chatbot'"></app-chatbot>
-    </div>
+    </main>
   `
 })
 export class AppComponent {
